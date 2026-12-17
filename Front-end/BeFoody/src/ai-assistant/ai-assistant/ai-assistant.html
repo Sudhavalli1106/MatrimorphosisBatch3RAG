@@ -1,0 +1,22 @@
+<div class="ai-container">
+
+<h2> Food AI Assistant</h2>
+
+<input
+ type="text"
+ placeholder="Ask about food menu"
+ [value]="question()"
+ (input)="question.set($any($event.target).value)"
+/>
+
+<button (click)="askAI()">Ask AI</button>
+
+<div *ngIf="answer()">
+
+<h3>AI Response</h3>
+
+<p>{{answer()}}</p>
+
+</div>
+
+</div>

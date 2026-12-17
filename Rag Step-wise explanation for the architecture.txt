@@ -1,0 +1,30 @@
+1. Extract text from PDF: This converts the PDF into plain text, which is required before any NLP/AI processing.
+2. Text splitter configuration - 
+	chunkSize: 200 → Each chunk will have ~200 characters
+	chunkOverlap: 30 → 30 characters from the previous chunk are repeated
+3. Creating documents (chunks)
+	The text is split into multiple smaller documents (chunks)
+	Each chunk becomes a Document object
+	
+4. Printing chunks
+	for each chunk its printing the page content
+5. Total chunks
+	printing the total chunks
+6. Vector store creation
+	Each chunk (doc.pageContent)
+	Is passed to the embedding model
+	Converted into a vector (array of numbers)
+	Stored in the vector store along with original text
+
+"Angular is a framework"
+        ↓
+[0.12, -0.98, 0.45, ...]  ← embedding
+        ↓
+Stored in MemoryVectorStore
+
+If you're explaining to freshers, use this analogy:
+
+PDF = Book 📘
+Chunking = Breaking into paragraphs
+Embeddings = Converting meaning into numbers
+Vector DB = Smart index (like Google search)
